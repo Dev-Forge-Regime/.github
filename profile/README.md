@@ -1,4 +1,4 @@
-# Dev-Forge-Group
+# Dev-Forge-Regime
 
 A0. software solution ; Iaas Paas Saas / Opensource Library  등을 지향(아직 미정, 시작 전)
 
