@@ -10,7 +10,7 @@ name: Commit Attribution
 #       branches: [ main ]
 #   jobs:
 #     attribution:
-#       uses: Dev-Forge-Group/.github/.github/workflows/commit-attribution.yml@main
+#       uses: Dev-Forge-Regime/.github/.github/workflows/commit-attribution.yml@main
 on:
   workflow_call:
 

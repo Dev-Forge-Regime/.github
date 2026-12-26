@@ -41,5 +41,5 @@ Dev-Forge-Regime의 [조직 소개](profile/README.md), 공개 개발 원칙 및
 | [profile/README.md](profile/README.md) | 조직의 목표, 제품, 연구 분야 |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | 외부 이슈·PR, 커밋과 공개 기여 기준 |
 | [PR template](.github/pull_request_template.md) | 공통 PR 양식 |
-| [Commit attribution](.github/workflows/commit-attribution.yml) | 재사용 가능한 커밋 작성자 검사 |
+| [Commit attribution](.github/workflows/commit-attribution.yml) | 재사용 가능한 커밋 작성자 검사. 제목·본문 형식 검사와는 별도 |
 | [devforge-deploy](https://github.com/Dev-Forge-Regime/devforge-deploy) | 버전 비교, 성능 진단, 실험 재현, 배포 및 복구 |
