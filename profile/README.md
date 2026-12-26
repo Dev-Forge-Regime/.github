@@ -18,7 +18,7 @@ Dev-Forge-Regime은 응용 소프트웨어부터 이를 실행하는 엔진·런
 
 ## A1. Products & Services
 
-개별 제품은 자체 사용자, 개발 일정, 데이터 모델과 기술 선택을 갖는다.
+개별 제품과 독립 기술 프로젝트는 담당자가 개발 일정, 데이터 모델과 기술 스택을 정한다. 제품의 필요로 시작한 기술이라도 다른 분야에서 독립적으로 사용할 수 있다면 제품과 별개로 발전시킬 수 있다.
 
 | 제품 | 개발 대상 |
 |---|---|
@@ -41,7 +41,9 @@ Dev-Forge-Regime은 응용 소프트웨어부터 이를 실행하는 엔진·런
 | **Distributed Systems & Cloud** | 이벤트 전달, 상태 재현, 작업 스케줄링, 실행 격리와 연산·메모리·스토리지·네트워크 자원 할당. 여러 환경에 프로그램을 실행·배포할 수 있는 도구 개발 |
 | **Security & Reliability** | 권한 경계, 데이터 무결성, 실행 환경 격리, 장애 복구. 독립 서비스와 실행 엔진을 연결할 때 필요한 안전한 통신·실행 방식 연구 |
 
-현재 개발 중인 독립 기술 자산
+### Technology Projects
+
+현재 구현 중이며 저장소에서 코드와 사용 범위를 확인할 수 있는 기술
 
 - [flowmat-editor](https://github.com/Dev-Forge-Regime/flowmat-editor) — 독립형 TypeScript 벡터 편집 라이브러리
 - [flowmat-compute](https://github.com/Dev-Forge-Regime/flowmat-compute) — Rust·WebAssembly 계산 라이브러리

@@ -2,7 +2,7 @@ name: Commit Attribution
 
 # Keep AI coding assistants out of the GitHub contributor list: reject commits whose
 # author, committer or Co-authored-by trailer is a Claude/Anthropic or Codex/OpenAI identity.
-# Reusable: each repository calls it from its own workflow, so the rule lives in one place.
+# Reusable: repositories can call this workflow; it is not an organization-wide trigger.
 #
 #   on:
 #     pull_request:
@@ -30,13 +30,20 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
-          if [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ && ! "$BASE_SHA" =~ ^0+$ ]] && git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+          set -euo pipefail
+          git cat-file -e "$HEAD_SHA^{commit}"
+          if [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ && ! "$BASE_SHA" =~ ^0+$ ]]; then
+            if ! git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+              echo "::error::Cannot inspect the commit range: base commit is unavailable."
+              exit 1
+            fi
             range=("$BASE_SHA..$HEAD_SHA")
           else
+            echo "::warning::No previous commit supplied; inspecting only the head commit."
             range=(-1 "$HEAD_SHA")
           fi
-          found=$(git log --format='%h%x09author: %an <%ae>%x09committer: %cn <%ce>%x09co-authors: %(trailers:key=Co-authored-by,valueonly,separator=%x2C )' "${range[@]}" \
-            | grep -iE 'claude|anthropic|codex|openai|chatgpt' || true)
+          metadata=$(git log --format='%h%x09author: %an <%ae>%x09committer: %cn <%ce>%x09co-authors: %(trailers:key=Co-authored-by,valueonly,separator=%x2C )' "${range[@]}")
+          found=$(printf '%s\n' "$metadata" | grep -iE 'claude|anthropic|codex|openai|chatgpt' || true)
           if [ -n "$found" ]; then
             echo "::error::AI assistant identity in commit metadata. Remove the Co-authored-by trailer or re-author these commits (see AGENTS.md)."
             printf '%s\n' "$found"
