@@ -1,6 +1,10 @@
 # .github
 
-Dev-Forge-Regime의 [조직 소개](profile/README.md), 공개 개발 원칙 및 외부 기여 양식을 관리한다.
+Dev-Forge-Regime의 조직 소개, 공개 개발 원칙 및 외부 기여 양식을 관리한다.
+
+[조직 프로필](profile/README.md) · [개발 원칙](#development-principles) · [기여 안내](CONTRIBUTING.md) · [실험 및 배포](https://github.com/Dev-Forge-Regime/devforge-deploy)
+
+---
 
 ## Development Principles
 

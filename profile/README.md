@@ -1,4 +1,17 @@
-# Dev-Forge-Regime
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Dev-Forge-Regime/.github/main/profile/assets/banner-dark.svg">
+    <img src="https://raw.githubusercontent.com/Dev-Forge-Regime/.github/main/profile/assets/banner-light.svg" alt="Dev-Forge-Regime — Software · Systems · Research" width="1200">
+  </picture>
+</h1>
+
+<p align="center">
+  <a href="#a0-software-solutions">Solutions</a> ·
+  <a href="#a1-products--services">Products</a> ·
+  <a href="#a2-engineering--standardization">Research &amp; Engineering</a> ·
+  <a href="#a3-collaboration--governance">Collaboration</a> ·
+  <a href="#a4-sustainability--evolution">Evolution</a>
+</p>
 
 Dev-Forge-Regime은 응용 소프트웨어부터 이를 실행하는 엔진·런타임·인프라까지 연구하고 개발한다. 기존 도구가 제공하지 못하는 기능이나 성능이 필요하면 기반 기술을 직접 구현한다. 제품 개발에서 얻은 기술을 독립 라이브러리와 개발 도구로 발전시키고, 장기적으로 다른 개발자도 이용할 수 있는 실행 환경과 인프라를 구축한다.
 
@@ -20,10 +33,18 @@ Dev-Forge-Regime은 응용 소프트웨어부터 이를 실행하는 엔진·런
 
 개별 제품과 독립 기술 프로젝트는 담당자가 개발 일정, 데이터 모델과 기술 스택을 정한다. 제품의 필요로 시작한 기술이라도 다른 분야에서 독립적으로 사용할 수 있다면 제품과 별개로 발전시킬 수 있다.
 
-| 제품 | 개발 대상 |
-|---|---|
-| [UniPlace](https://github.com/Dev-Forge-Regime/IBM-1st-Project) | 주거 및 공간 검색, 계약, 예약, 결제·시설 운영 서비스 |
-| [FlowMat](https://github.com/Dev-Forge-Regime/FlowMat) | 분야에 관계없이 흐름을 설계하고 실행·시뮬레이션하는 플랫폼과 제조·물류 등 업무 시스템 |
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/Dev-Forge-Regime/IBM-1st-Project">UniPlace</a></h3>
+      <p>주거 및 공간 검색, 계약, 예약, 결제·시설 운영 서비스</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3><a href="https://github.com/Dev-Forge-Regime/FlowMat">FlowMat</a></h3>
+      <p>분야에 관계없이 흐름을 설계하고 실행·시뮬레이션하는 플랫폼과 제조·물류 등 업무 시스템</p>
+    </td>
+  </tr>
+</table>
 
 두 제품 모두 개발 중이다. 독립적인 신규 제품, 오픈소스 도구와 연구 프로젝트의 제안을 받는다.
 
@@ -45,9 +66,11 @@ Dev-Forge-Regime은 응용 소프트웨어부터 이를 실행하는 엔진·런
 
 현재 구현 중이며 저장소에서 코드와 사용 범위를 확인할 수 있는 기술
 
-- [flowmat-editor](https://github.com/Dev-Forge-Regime/flowmat-editor) — 독립형 TypeScript 벡터 편집 라이브러리
-- [flowmat-compute](https://github.com/Dev-Forge-Regime/flowmat-compute) — Rust·WebAssembly 계산 라이브러리
-- [uniplace-ai](https://github.com/Dev-Forge-Regime/uniplace-ai), [flowmat-ai](https://github.com/Dev-Forge-Regime/flowmat-ai) — AI 서비스 및 모델 호출 없이 저장된 응답을 채점하는 평가 도구
+| 프로젝트 | 구현 중인 기술 |
+|---|---|
+| [flowmat-editor](https://github.com/Dev-Forge-Regime/flowmat-editor) | 독립형 TypeScript 벡터 편집 라이브러리 |
+| [flowmat-compute](https://github.com/Dev-Forge-Regime/flowmat-compute) | Rust·WebAssembly 계산 라이브러리 |
+| [uniplace-ai](https://github.com/Dev-Forge-Regime/uniplace-ai), [flowmat-ai](https://github.com/Dev-Forge-Regime/flowmat-ai) | AI 서비스 및 모델 호출 없이 저장된 응답을 채점하는 평가 도구 |
 
 ### Engineering Principles
 
