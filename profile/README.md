@@ -85,8 +85,9 @@ Dev-Forge-Regime은 응용 소프트웨어부터 이를 실행하는 엔진·런
 - 초기 제품 기능은 사용자가 막히는 실제 동작부터 해결한다. 투자할 범위를 좁혀 끝까지 동작하는 버전을 만들고 피드백을 받아 확장한다. 장기 기술 연구에 제품 출시 주기를 강제하지 않는다.
 - 여러 팀에서 같은 기술 문제를 연구할 수 있다. 재현 입력과 결과 형식을 공유하고, 새로 개발한 기술을 독립 도구로 만들지는 담당자가 판단한다.
 - 연구 결과는 실행 코드, 입력과 측정 결과로 공유한다. 실패한 연구도 재현 가치가 있으면 남긴다. 빌드·실행·결과 확인에 걸리는 반복 시간을 개선해 다음 실험을 빠르게 시작한다.
-- 커밋과 PR 제목은 짧은 영어로 작성하고 변경 이유는 이력에 남긴다. 연구·개발 결과는 직접 확인할 수 있는 구현과 근거로 공유한다. 상세 기여 절차는 아래 기여 안내, 실험 방법은 Experiment & Deployment에서 관리한다.
 - 공용 API, 사용자 데이터, 결제, 공유 환경과 운영 시스템에 영향을 주는 변경은 영향을 받는 팀과 적용 범위·순서를 협의하고 필요한 승인을 받는다. 외부 오픈소스의 공통 결함을 수정했다면 원본 프로젝트에도 기여한다.
+
+[오류 제보와 코드 기여 방법](https://github.com/Dev-Forge-Regime/.github/blob/main/CONTRIBUTING.md)
 
 ## A4. Sustainability & Evolution
 
@@ -100,9 +101,3 @@ Dev-Forge-Regime은 응용 소프트웨어부터 이를 실행하는 엔진·런
 | **Production** | 서비스의 정확성·가용성, 보안, 장애 대응과 데이터 복구 |
 
 구현한 기능과 해결한 기술 문제를 개발 성과로 평가한다. 사용자나 운영 시스템에 미치는 영향이 커질수록 검증을 확대한다. 기존 구현보다 효과가 좋은 것으로 확인되면 단계적으로 교체할 수 있다. 매출이 발생하거나 사용자 확보를 진행하는 단계에서는 운영·호환성에 오래 영향을 미치는 결정을 필요에 따라 ADR로 남긴다.
-
----
-
-## Contribution
-
-[Projects](https://github.com/orgs/Dev-Forge-Regime/repositories) · [Contribution Guide](https://github.com/Dev-Forge-Regime/.github/blob/main/CONTRIBUTING.md) · [Experiment & Deployment](https://github.com/Dev-Forge-Regime/devforge-deploy) · [Engineering Practices](https://github.com/Dev-Forge-Regime/.github#development-principles)

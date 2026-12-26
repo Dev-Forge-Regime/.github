@@ -1,37 +1,59 @@
 # 기여 안내
 
-외부 기여자와 구성원에게 공통인 이슈·PR·커밋 안내다. 특정 프로젝트의 질문·제보·기여는 해당 저장소의 이슈나 PR로 연결한다. 저장소별 기여 안내와 필수 검사가 있으면 함께 확인한다.
+질문과 오류 제보는 [해당 프로젝트](https://github.com/orgs/Dev-Forge-Regime/repositories)의 Issues로. 같은 글이 있으면 새로 확인한 내용만 댓글로 추가.
+
+> **제보 예시**
+>
+> 사각형 두 개를 선으로 잇고 가운데를 확대하면 두 사각형이 화면 밖으로 나가는 순간 선도 사라짐. 다시 축소하면 보임.
+
+사용한 버전이나 브라우저를 알면 함께 적을 것. 공개 글과 캡처에서 고객 자료·계정 정보·내부 주소는 제외. 보안 문제는 비공개로 제보.
 
 ## 아이디어를 시험할 때
 
-- 알아낼 질문 하나를 고른다. 기존 코드 개선, 경쟁 구현이나 완전히 새로운 설계를 작은 입력으로 먼저 실행한다. 새로 가능한 동작이나 병목을 확인하고 의미 있는 경우 범위를 넓힌다.
-- 격리된 로컬 실험에는 사전 설계서, ADR, PR, 공통 모듈 추출이 필요 없다. 다른 언어와 구현을 시도해도 된다. 실제 고객 자료와 비밀값은 쓰지 않는다. 유료 호출, 공유 환경 변경, 공개 배포는 별도로 허가받는다.
-- 공유할 때는 **재현 방법과 확인한 사실**을 짧게 남긴다. 대표 입력, 간단한 실행 명령이나 실패를 다시 재현할 수 있는 조건을 우선한다. 기대에 못 미쳤다면 원인이나 다시 볼 조건을 적고 끝내도 된다. 실패한 시제품을 병합할 필요는 없다.
+가상 입력으로 로컬에서 바로 시도해도 됨. 기획서나 ADR은 필요 없음. 공유할 땐 입력, 실행 방법과 실제 결과를 남길 것. 유료 호출·공유 환경 변경·배포는 사전 승인 필요.
+
+[개발 원칙](README.md#development-principles) · [두 버전 비교 방법](https://github.com/Dev-Forge-Regime/devforge-deploy#로컬에서-두-버전-비교하기)
 
 ## 제품에 넣을 때
 
-- 새 기능은 실행 예와 성공 기준을, 최적화는 입력·환경·전후 결과와 달라진 조건을 제시한다. 자세한 [실험 및 성능 측정 절차](https://github.com/Dev-Forge-Regime/devforge-deploy#성능-측정과-기술-선택)를 참고한다.
-- 독립적으로 검토하고 되돌릴 수 있는 한 가지 변경을 보낸다. 단순 이동·자동 생성과 기능 변경은 검토 단위가 다르면 나눈다. 신규 API에는 호출 예나 관련 검사를 포함한다. 상태가 바뀌는 경로는 오류나 재시도에서도 지켜야 할 동작을 확인한다. 데이터·권한·결제·외부 계약에 영향이 있으면 담당자와 먼저 변경 범위 및 복구 방법을 합의한다.
-- 변경 이유는 PR이나 기존 변경 이력에 한 번 남긴다. 관련 검사 결과와 미실행 사유를 밝힌다. 필수 CI가 통과한 뒤 병합한다. 실패한 검사를 끄거나 건너뛰지 않는다.
-- 리뷰에서 병합을 막는 문제는 재현 조건이나 영향을 설명한다. 취향이나 후속 아이디어는 선택 제안으로 구분한다.
+해당 저장소의 기여 안내부터 확인. [PR](.github/pull_request_template.md)은 한 번에 검토하고 되돌릴 수 있는 범위로 작성. 데이터·권한·결제·외부 API에 영향이 있으면 담당자와 변경 범위 및 복구 방법부터 합의.
+
+| 바꾼 내용 | PR에 남길 것 |
+|---|---|
+| 오류 수정 | 제보한 순서로 다시 해 본 결과 |
+| 새 기능·API | 실행 예시와 기대 결과. 저장 요청은 실패 후 재시도까지 확인 |
+| 성능 개선 | 같은 작업의 전후 값과 단위, 달라진 조건 |
+
+변경 이유는 기존 이슈나 이력에 있으면 링크로 충분함. 검사 결과와 못 돌린 이유를 적고, 필수 검사 통과 후 병합. 수정 버전이 나오면 원래 이슈에 버전과 확인 방법을 남길 것.
 
 ## 커밋과 PR 제목
 
-첫 커밋부터 짧은 영어 한 줄로 쓴다. `type(scope): summary`에서 요약은 동사 원형으로 시작하고 마침표를 생략한다. 50자 안팎을 권하고 72자를 넘지 않는다. `feat`, `fix`, `perf`에는 범위를 붙인다.
+`type(scope): summary` 형식의 짧은 영어 한 줄. 동사 원형으로 시작하고 마침표 생략. 50자 안팎, 최대 72자. `feat`, `fix`, `perf`는 범위 필수.
 
 ```text
-perf(editor): skip unchanged shapes
-fix(payment): check status before retrying
-test(search): compare ranking on frozen queries
+fix(editor): keep crossing lines visible on zoom
 ```
 
-일반 커밋에는 본문을 붙이지 않는다. 비호환 변경은 `feat(api)!: require payment currency`처럼 표시하고 한 줄을 비운 뒤 `BREAKING CHANGE: Send currency with each payment request.`처럼 짧은 영문 이전 안내를 쓴다. squash할 때만 제목 뒤에 ` (#번호)`를 붙인다. 이 번호는 글자 수에서 뺀다.
+<details>
+<summary>비호환 변경과 병합 제목</summary>
 
-## 커밋·PR 작성자 표기
+일반 커밋은 본문 생략. 호환성이 깨지면 제목에 `!`를 붙이고 한 줄 비운 뒤 이전 방법을 영어로 작성.
 
-GitHub contributors에 AI 도구 계정이 올라가지 않도록 커밋 메타데이터에 AI 도구를 남기지 않는다.
+```text
+feat(api)!: require payment currency
 
-- 커밋 메시지와 PR 본문에 AI 도구를 공동 작성자로 넣지 않는다. `Co-authored-by: Claude …`, `Co-authored-by: Codex …`처럼 `noreply@anthropic.com`·`openai.com` 주소를 쓰는 트레일러가 대상이다.
-- AI 도구의 세션 링크도 넣지 않는다. `Claude-Session:` 트레일러와 PR 본문의 claude.ai 세션 URL, "Generated with …" 문구가 대상이다.
-- 커밋의 author와 committer는 작업을 맡긴 사람의 Git 계정으로 한다.
-- commit-attribution 검사를 연결한 저장소는 PR과 기본 브랜치 push에서 이를 확인한다. 걸리면 해당 커밋의 트레일러나 작성자를 고친 뒤 다시 push한다.
+BREAKING CHANGE: Send currency with each payment request.
+```
+
+PR 번호는 squash 병합 때만 제목 뒤에 ` (#번호)`로 추가. 글자 수에서 제외함.
+
+</details>
+
+<details>
+<summary>작성자 표기</summary>
+
+직접 기여할 때는 본인 계정 사용. 도구에 맡긴 작업도 author와 committer는 맡긴 사람의 계정으로 설정. 실제 공동 작성자는 유지하고 자동으로 붙은 도구 계정·세션 링크·생성 문구는 제거할 것.
+
+[작성자 검사](.github/workflows/commit-attribution.yml)는 연결된 저장소에서 author, committer, `Co-authored-by`를 확인함. PR 본문은 직접 확인.
+
+</details>
