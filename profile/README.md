@@ -79,4 +79,4 @@ Dev-Forge-Regime은 소프트웨어 제품과 기반 기술을 함께 개발하�
 
 ## Contribution
 
-[Projects](https://github.com/orgs/Dev-Forge-Regime/repositories) · [Contribution Guide](https://github.com/Dev-Forge-Regime/.github/blob/main/CONTRIBUTING.md) · [Experiment & Deployment](https://github.com/Dev-Forge-Regime/devforge-deploy) · [Engineering References](https://github.com/Dev-Forge-Regime/.github#개발-방식을-정할-때-참고한-사례)
+[Projects](https://github.com/orgs/Dev-Forge-Regime/repositories) · [Contribution Guide](https://github.com/Dev-Forge-Regime/.github/blob/main/CONTRIBUTING.md) · [Experiment & Deployment](https://github.com/Dev-Forge-Regime/devforge-deploy)
